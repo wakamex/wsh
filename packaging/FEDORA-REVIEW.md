@@ -24,7 +24,7 @@ Wsh is the upstream owner of this build decision. The source comes from cktan/to
 
 ## Plugin-derived code
 
-The generated native adapters and retained plugin lifecycle code are integrated Wsh implementations with no system-plugin build mode. Replacing those build inputs with arbitrary installed versions would change the generated adapter contract. The spec therefore also records autosuggestions v0.7.1, history substring search after v1.1.0 at `14c8d2e`, highlighting's 0.8.1 development snapshot at `2fc57d6`, and Zsh-z 2.0 as carried by Oh My Zsh `9112b53`. Their exact hashes and transformations remain in [component provenance](../VENDORED-COMPONENTS.md). Additional catalog and Git-prompt snapshots are comparison data, never executed as upstream programs.
+The generated native adapters and retained plugin lifecycle code are integrated Wsh implementations with no system-plugin build mode. Replacing those build inputs with arbitrary installed versions would change the generated adapter contract. The spec therefore also records autosuggestions v0.7.1, history substring search after v1.1.0 at `14c8d2e`, highlighting's 0.8.1 development snapshot at `0c54915`, and Zsh-z 2.0 as carried by Oh My Zsh `9112b53`. Their exact hashes and transformations remain in [component provenance](../VENDORED-COMPONENTS.md). Additional catalog and Git-prompt snapshots are comparison data, never executed as upstream programs.
 
 ## rpmlint interpretation
 

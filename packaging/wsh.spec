@@ -24,7 +24,7 @@ Provides:       bundled(tomlc17) = 0^20260822git64a063b
 # The native owners retain generated adapters and selected plugin lifecycle code.
 Provides:       bundled(zsh-autosuggestions) = 0.7.1
 Provides:       bundled(zsh-history-substring-search) = 1.1.0^20260115git14c8d2e
-Provides:       bundled(zsh-syntax-highlighting) = 0.8.1~20260822git2fc57d6
+Provides:       bundled(zsh-syntax-highlighting) = 0.8.1~20261212git0c54915
 Provides:       bundled(zsh-z) = 2.0^20260901git9112b53
 
 BuildRequires:  redhat-rpm-config

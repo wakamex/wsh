@@ -22,7 +22,7 @@ assert {
     'bundled(tomlc17) = 0^20260822git64a063b',
     'bundled(zsh-autosuggestions) = 0.7.1',
     'bundled(zsh-history-substring-search) = 1.1.0^20260115git14c8d2e',
-    'bundled(zsh-syntax-highlighting) = 0.8.1~20260822git2fc57d6',
+    'bundled(zsh-syntax-highlighting) = 0.8.1~20261212git0c54915',
     'bundled(zsh-z) = 2.0^20260901git9112b53',
 } <= provides, provides
 run('useradd', '-m', '-s', '/usr/bin/wsh', 'wsh-package-test')

@@ -1095,7 +1095,11 @@ static WshHlResult wsh_hl_parse(char *buffer, int offset, const char *initial,
           this_word = WSH_HL_START | WSH_HL_REGULAR;
         } else if (wsh_hl_eq(p.arg, "!") && !(this_word & WSH_HL_PIPELINE))
           style = "unknown-token";
-        if (p.assigned)
+        /* A reserved word that starts a command is an error after an assignment;
+         * one that ends a construct, nocorrect and typeset-like words are not. */
+        if (p.assigned &&
+            wsh_hl_member(p.arg, "! [[ { case coproc for foreach function if "
+                                 "repeat select time until while"))
           style = "unknown-token";
       } else if (wsh_hl_member(res,
                                "suffix-alias global-alias function command"))

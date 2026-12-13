@@ -201,7 +201,7 @@
       "component": "syntax",
       "version": "pinned",
       "repository": "https://github.com/zsh-users/zsh-syntax-highlighting",
-      "revision": "2fc57d63067c18b1100ecdbf684fa5baf49459d1",
+      "revision": "0c549153c86faeac6078497c9c34a4abb11da001",
       "handoff": "main-parser-with-preserved-lifecycle",
       "files": [
         {
@@ -211,6 +211,25 @@
         },
         {
           "source": "third_party/zsh-syntax-highlighting/highlighters/main/main-highlighter.zsh",
+          "upstream_path": "highlighters/main/main-highlighter.zsh",
+          "sha256": "4867e58bcbb6bcc2c62cf05682ab2ea1c1432489e058404a9075fd6ec360ea14"
+        }
+      ]
+    },
+    {
+      "component": "syntax",
+      "version": "2fc57d6",
+      "repository": "https://github.com/zsh-users/zsh-syntax-highlighting",
+      "revision": "2fc57d63067c18b1100ecdbf684fa5baf49459d1",
+      "handoff": "main-parser-with-preserved-lifecycle",
+      "files": [
+        {
+          "source": "third_party/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh",
+          "upstream_path": "zsh-syntax-highlighting.zsh",
+          "sha256": "156ebe9530eb991dcef54d476967e2ff4338d35dabaaff9e5462673a287cc63b"
+        },
+        {
+          "source": "third_party/zsh-syntax-highlighting/recognized/2fc57d6/main-highlighter.zsh",
           "upstream_path": "highlighters/main/main-highlighter.zsh",
           "sha256": "d63bf09783100d426d0eb068872ea42b87d9609c49deb0d063daaa173223e7fd"
         }

@@ -10,7 +10,7 @@ builtin emulate -L zsh -o no_aliases -o err_return -o pipe_fail -o typeset_silen
 readonly bundle=${1:A}
 readonly repository=${2:A}
 readonly output=${3:A}
-readonly revision=2fc57d63067c18b1100ecdbf684fa5baf49459d1
+readonly revision=0c549153c86faeac6078497c9c34a4abb11da001
 [[ -x $bundle/bin/wsh && ! -e $output && ! -L $output ]] || {
   print -u2 -- 'error: bundle is invalid or output already exists'
   exit 2

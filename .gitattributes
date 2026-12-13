@@ -19,3 +19,4 @@ benchmarks/native-autosuggestions-older-2026-09-10/upstream.diff whitespace=-bla
 
 # Exact upstream snapshots used by the recognition catalog.
 third_party/plugin-catalog/snapshots/* whitespace=-blank-at-eol,-space-before-tab
+third_party/zsh-syntax-highlighting/recognized/*/*.zsh whitespace=-blank-at-eol,-space-before-tab
