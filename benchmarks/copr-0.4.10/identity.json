@@ -1,0 +1,58 @@
+{
+  "source_revision": "4cb188684942387b77cce70fbb046e0c3e612e69",
+  "tag": "v0.4.10",
+  "github_release": "https://github.com/wakamex/wsh/releases/tag/v0.4.10",
+  "publish_run": 49156625532,
+  "copr_build": 11484231,
+  "ci_run": 49155097624,
+  "ci_attempt": 1,
+  "packages": {
+    "fc44": {
+      "package": "wsh-0.4.10-1.fc44.x86_64",
+      "package_sha256": "7571536fb62e8b5afd5dc1d555ef3ca1fbabfe93a66ad69328aa0faa152d4022",
+      "wsh_sha256": "61add23007e3ec93d1f708708406c7261b51d5b06f4ec787dae914ae9ea90ded",
+      "helper_sha256": "3dcf8c09c910893526cb714c2fb7dd285685f2d51caef97f99322706cd0b27ed",
+      "installation_manifest_sha256": "ad6acc9343da479015d0d05d866895513c0c843d6d47ada4e2017915174a36fe"
+    },
+    "fc45": {
+      "package": "wsh-0.4.10-1.fc45.x86_64",
+      "package_sha256": "f70e1bccddff26a2d8f410f56bef6a444e7810a1735758277e395b65cb0a821e",
+      "wsh_sha256": "8428639a2b4f3245c13dfee0082047d9c682fa8ea9a9ce7aa5d52cd8c9f89af7",
+      "helper_sha256": "c001b37ead3d5a1f333585f75014890a8f8be05b6d2d46d6b3ba90bcbe99884f",
+      "installation_manifest_sha256": "513cb25e761367bc16782552f914c247ffa7c241a6814433111e9d527fc08f4a"
+    }
+  },
+  "srpm_sha256": "208342f545318ea8ca436fcf4a2036704294ef435bea8a598fb52d9f13a1317a",
+  "source_archive_sha256": "60a5c77c67637aa178eb2cf12a9c3961afb877a564109c08ed4711b0b3c8f3de",
+  "package_signing_key_fingerprint": "69A9B67B68983B6F064E499E6A3CFDF5066D9E4E",
+  "homebrew_tap_commit": "e527d52d6c669a1c4615a43894cc291176ee512b",
+  "tap_verify_run": 49159532331,
+  "tap_verify_attempt": 1,
+  "checks": {
+    "exact_commit_ci": true,
+    "tagged_github_release": true,
+    "copr_built_from_tag": true,
+    "source_integrity_before_submission": true,
+    "copr_full_check_suite": true,
+    "signed_dnf_upgrade": true,
+    "rpm_verify": true,
+    "installed_catalog_snapshots": true,
+    "interrupt_propagation_installed": true,
+    "wsh_version_installed": true,
+    "autosuggestions_reload_installed": true,
+    "history_persistence_installed": true,
+    "mail_check_installed": true,
+    "doctor_terminal_four_cases": true,
+    "interactive_defaults_installed": true,
+    "directory_report_installed": true,
+    "fresh_dnf_install": true,
+    "authenticated_chsh": true,
+    "fresh_pam_login_and_job_control": true,
+    "selinux_enforcing": true,
+    "removal_and_recovery": true,
+    "typeahead_installed": true,
+    "symlinked_executable_installed": true,
+    "homebrew_tap_install_and_test": true,
+    "fedora_45_signed_dnf_upgrade": true
+  }
+}
