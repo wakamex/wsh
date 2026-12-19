@@ -70,7 +70,7 @@ Native profiling records startup boundaries, component work and the initial Git 
 
 ## Build and package ownership
 
-The [source lock](build/zsh-sources/zsh-cad0d67c-native.json) selects exact upstream bytes, source patches and native inputs. Wsh's source corrections cover terminal reporting, reproducible compiled-function output and highlight ownership metadata; [upstream bug records](UPSTREAM-ZSH-BUGS.md) distinguish confirmed defects and submission status.
+The [source lock](build/zsh-sources/zsh-master-native.json) selects exact upstream bytes, source patches and native inputs. Wsh's source corrections cover terminal reporting, reproducible compiled-function output and highlight ownership metadata; [upstream bug records](UPSTREAM-ZSH-BUGS.md) distinguish confirmed defects and submission status.
 
 The active build and distribution tools no longer require Rust or Cargo. [Build consolidation](https://github.com/wakamex/wsh/blob/c7af8c63bcecb7d276ab6ae92896b0e5f90a66c3/benchmarks/native-consolidation-2026-09-10/build-report.md) records the retirement. The installation manifest identifies payload files, source, target, toolchain and dependencies. DNF replaces installed packages; there is no launcher activation record or Wsh self-updater.
 

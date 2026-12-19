@@ -9,7 +9,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-LOCK = ROOT/'build/zsh-sources/zsh-cad0d67c-native.json'
+LOCK = ROOT/'build/zsh-sources/zsh-master-native.json'
 OUT = ROOT/'.rpm-build'
 
 
@@ -42,7 +42,7 @@ def main():
         # Preserve effective compiler flags for the final post-RPM inventory.
         (OUT/'environment.json').write_text(json.dumps({k: env[k] for k in
             ('CC','CFLAGS','CPPFLAGS','LDFLAGS','LIBS','WSH_BUILD_JOBS') if k in env})+'\n')
-        reference_env = dict(env, WSH_ZSH_SOURCE_LOCK=str(ROOT/'build/zsh-sources/zsh-cad0d67c.json'), WSH_ZSH_OUTPUT_ROOT=str(OUT/'reference'))
+        reference_env = dict(env, WSH_ZSH_SOURCE_LOCK=str(ROOT/'build/zsh-sources/zsh-master.json'), WSH_ZSH_OUTPUT_ROOT=str(OUT/'reference'))
         subprocess.run([ROOT/'build/build-zsh.zsh'], env=reference_env, check=True)
         native_env = dict(env, WSH_ZSH_OUTPUT_ROOT=str(OUT/'zsh'), WSH_BUNDLE_OUTPUT_ROOT=str(OUT/'bundles'), WSH_KEEP_BUILD_SOURCE='1')
         try:
@@ -79,7 +79,7 @@ def main():
             shutil.copy2(bundle/'share/wsh/manifest.json', installed/'share/wsh/manifest.json')
             return
         subprocess.run([ROOT/'build/check-native-installation.zsh', bundle,
-                        OUT/'reference/zsh-cad0d67c-wsh4', OUT/'checks'], env=env, check=True)
+                        OUT/'reference/zsh-master-wsh', OUT/'checks'], env=env, check=True)
         print('PASS: source RPM final installed payload and complete native checks')
     else:
         raise SystemExit('expected verify, build, install, finalize or check')

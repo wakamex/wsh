@@ -6,12 +6,8 @@ benchmarks/native-entrypoint-2026-09-08/**/native-before.zsh whitespace=-blank-a
 benchmarks/native-entrypoint-2026-09-08/**/native-after.zsh whitespace=-blank-at-eof
 benchmarks/native-entrypoint-2026-09-08/**/*.bin binary
 
-# Upstream context in the locked native source patch.
-build/zsh-patches/cad0d67c-native-entrypoint.patch whitespace=-blank-at-eol,-space-before-tab
-build/zsh-patches/cad0d67c-native-completion.patch whitespace=-blank-at-eol,-blank-at-eof
-build/zsh-patches/cad0d67c-highlight-none.patch whitespace=-blank-at-eol,-space-before-tab
-build/zsh-patches/cad0d67c-file-time-clock.patch whitespace=-blank-at-eol,-space-before-tab
-build/zsh-patches/cad0d67c-pane-history.patch whitespace=-blank-at-eol,-space-before-tab
+# Upstream context in the locked Zsh source patches.
+build/zsh-patches/*.patch whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab
 
 # Preserve exact upstream autosuggestion reference bytes and their comparison.
 third_party/zsh-autosuggestions/known-0.7.0.zsh whitespace=-blank-at-eol,-space-before-tab

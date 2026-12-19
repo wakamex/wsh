@@ -24,20 +24,20 @@
  1:Checking that fc -l foo doesn't core dump when history is empty
  ?./fcl:fc:1: event not found: foo
  
--  PS1= $ZTST_testdir/../Src/zsh +Z -fsi <<< $'fc -p /dev/null 0 0\n:'
-+  PS1='%% ' $ZTST_testdir/../Src/zsh +Z -fsi <<< $'fc -p /dev/null 0 0\n:'
+-  PS1= $ZTST_zsh +Z -fsi <<< $'fc -p /dev/null 0 0\n:'
++  PS1='%% ' $ZTST_zsh +Z -fsi <<< $'fc -p /dev/null 0 0\n:'
  0:Checking that fc -p doesn't core dump when history size is zero
 +*?*%*
  
--  PS1= $ZTST_testdir/../Src/zsh +Z -fsi <<< 'fc -p /dev/null a 0'
-+  PS1='%% ' $ZTST_testdir/../Src/zsh +Z -fsi <<< 'fc -p /dev/null a 0'
+-  PS1= $ZTST_zsh +Z -fsi <<< 'fc -p /dev/null a 0'
++  PS1='%% ' $ZTST_zsh +Z -fsi <<< 'fc -p /dev/null a 0'
  1:Checking that fc -p rejects non-integer history size
 -?fc: HISTSIZE must be an integer
 +*?*% fc: HISTSIZE must be an integer
 +*?*%*
  
--  PS1= $ZTST_testdir/../Src/zsh +Z -fsi <<< 'fc -p /dev/null 0 a'
-+  PS1='%% ' $ZTST_testdir/../Src/zsh +Z -fsi <<< 'fc -p /dev/null 0 a'
+-  PS1= $ZTST_zsh +Z -fsi <<< 'fc -p /dev/null 0 a'
++  PS1='%% ' $ZTST_zsh +Z -fsi <<< 'fc -p /dev/null 0 a'
  1:Checking that fc -p rejects non-integer history save size
 -?fc: SAVEHIST must be an integer
 +*?*% fc: SAVEHIST must be an integer
@@ -48,7 +48,7 @@
  ?(eval):1: unset1: exiting1
  ?(eval):2: null1: exiting2
  
--  PS1= PS2= $ZTST_testdir/../Src/zsh -fis <<<'
+-  PS1= PS2= $ZTST_zsh -fis <<<'
 -    exec 2>&1
 -    foo() {
 -        print ${1:?no arguments given}
@@ -57,7 +57,7 @@
 -    foo
 -    print reached
 -  '
-+  PROMPT="" $ZTST_testdir/../Src/zsh -fis <<<'
++  PROMPT="" $ZTST_zsh -fis <<<'
 +  unsetopt PROMPT_SP
 +  PS1="" PS2="" PS3="" PS4="" RPS1="" RPS2=""
 +  exec 2>&1
@@ -114,7 +114,16 @@
  0:History word references
  >one two three four five six seven eight nine ten
  >ten ten nine one print
-@@ -25,7 +25,7 @@
+@@ -24,7 +24,7 @@
+     print /tmp/asdf !#1
+     print test a/one b/two c/three
+     print !?test?4:t
+-  '
++  ' 2>/dev/null
+ 0:Numeric word references without a colon
+ >huey dewey louie
+ >dewey
+@@ -39,7 +39,7 @@
      print !1:2
      print !2:2
      print !-3:1-$
@@ -123,7 +132,7 @@
  0:History line numbering
  >line one of an arbitrary series
  >issue two for some mystery sequence
-@@ -39,7 +39,7 @@
+@@ -53,7 +53,7 @@
      print !1:2:s/,/\\\\?/ !1:2:s/m/shm/:s/,/\!/
      print !1:2:&
      print -l !1:2-3:gs/a/o/
@@ -132,7 +141,7 @@
  0:History substitution
  >All metaphor, Malachi, stilts and all
  >metaphor? shmetaphor!
-@@ -51,7 +51,7 @@
+@@ -65,7 +65,7 @@
      echo foo bar
      echo $(!!) again
      echo more $( !! )
@@ -141,7 +150,7 @@
  0:Regression test for history references in command substitution
  >foo bar
  >foo bar again
-@@ -71,7 +71,7 @@
+@@ -85,7 +85,7 @@
     echo !1:1:t2
     echo !1:1:t1
     echo !1:1:t3:h2
@@ -150,8 +159,8 @@
  0:Modifiers :h and :t with arguments
  >/my/path/for/testing
  >/my/path/for/testing
-@@ -87,7 +87,7 @@
-  PS1= $ZTST_testdir/../Src/zsh -fis <<<'
+@@ -101,7 +101,7 @@
+  PS1= $ZTST_zsh -fis <<<'
     echo /my/path/for/testing
     echo !1:1:P
 - '
@@ -159,7 +168,7 @@
  0:Modifier :P
  >/my/path/for/testing
  >/my/path/for/testing
-@@ -105,7 +105,7 @@
+@@ -119,7 +119,7 @@
     fc -p -R hist
     fc -l
     rm hist
@@ -168,4 +177,3 @@
  0:Lines ending in backslash saved and restored to history
  >    1  one\
  >    2  two\\
-

@@ -40,7 +40,7 @@ with tempfile.TemporaryDirectory(prefix='wsh-srpm-') as directory:
     assert not list(root.rglob('*.rs'))
     metadata = json.loads((root/'source-info.json').read_text())
     if metadata['status'] == 'development': assert not (root/'benchmarks').exists()
-    lock = json.loads((root/'build/zsh-sources/zsh-cad0d67c-native.json').read_text())
+    lock = json.loads((root/'build/zsh-sources/zsh-master-native.json').read_text())
     cache = root/'build/cache';cache.mkdir()
     upstream = cache/lock['archive_name']
     shutil.copyfile(work/lock['archive_name'],upstream)

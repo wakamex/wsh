@@ -1,0 +1,34 @@
+--- a/Test/X07termcontrol.ztst
++++ b/Test/X07termcontrol.ztst
+@@ -297,6 +297,7 @@
+ *>CSI >4;1m
+ *>CSI >4m
+ *>CSI ?2004l
++*>OSC 7;file://* ST
+ *>OSC 133;A;cl=m;aid=z[A-Za-z0-9/+](#c6) ST
+ *>CSI *
+ *>OSC 133;P;k=i ST
+@@ -314,6 +315,7 @@
+ *>OSC 133;C ST
+ *>CSI f
+ *>OSC 133;D ST
++*>OSC 7;file://* ST
+ *>OSC 133;A;cl=m;aid=z[A-Za-z0-9/+](#c6) ST
+ *>CSI *
+ *>OSC 133;P;k=i ST
+@@ -331,6 +333,7 @@
+ *>OSC 133;B ST
+ *>OSC 133;C ST
+ *>OSC 133;D ST
++*>OSC 7;file://* ST
+ *>OSC 133;A;cl=m;aid=z[A-Za-z0-9/+](#c6) ST
+ *>CSI *
+ *>OSC 133;P;k=i ST
+@@ -345,6 +348,7 @@
+ *>OSC 133;C ST
+ *>OSC 7;file://[^/]*/ ST
+ *>OSC 133;D ST
++*>OSC 7;file://* ST
+ *>OSC 133;A;cl=m;aid=z[A-Za-z0-9/+](#c6) ST
+ *>CSI *
+ *>OSC 133;P;k=i ST

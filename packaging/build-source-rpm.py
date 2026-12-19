@@ -45,7 +45,7 @@ def main():
     assert not output.exists(), 'use a new output directory'
     sources, specs = output/'SOURCES', output/'SPECS'
     sources.mkdir(parents=True); specs.mkdir()
-    lock = json.loads((ROOT/'build/zsh-sources/zsh-cad0d67c-native.json').read_text())
+    lock = json.loads((ROOT/'build/zsh-sources/zsh-master-native.json').read_text())
     assert lock['mode'] == 'canonical-commit' and lock['native']['version'] == version
     cache = ROOT/'build/cache'/lock['archive_name']
     upstream = sources/lock['archive_name']

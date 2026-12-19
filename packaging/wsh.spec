@@ -14,7 +14,7 @@ Summary:        Interactive shell with diagnostics and profiling
 License:        MIT AND MIT-Modern-Variant AND ISC AND GPL-2.0-only AND BSD-3-Clause
 URL:            https://github.com/wakamex/wsh
 Source0:        https://github.com/wakamex/wsh/archive/%{wsh_commit}.tar.gz#/wsh-%{wsh_commit}.tar.gz
-Source1:        https://github.com/zsh-users/zsh/archive/cad0d67c76e2be7371cf3526b79ea2581810d35a/zsh-cad0d67c76e2be7371cf3526b79ea2581810d35a.tar.gz
+Source1:        https://github.com/zsh-users/zsh/archive/83fbf204730b4f0900c40f5ef10a71edf929319e/zsh-83fbf204730b4f0900c40f5ef10a71edf929319e.tar.gz
 # Generated identity and hashes, kept separate from unmodified upstream bytes:
 # python3 packaging/build-source-rpm.py OUTPUT --status release
 Source2:        wsh-source-info.json

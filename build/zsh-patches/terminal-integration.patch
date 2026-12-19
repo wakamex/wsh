@@ -10,15 +10,6 @@ index 6b545fe1a..06177cd0e 100644
  
      while (!finish && *curstate) {
  	int consumed = 0; /* whether an input token has been matched */
-@@ -768,7 +767,7 @@ prompt_markers(void)
- 	if (!aid) aid = 1; /* unlikely but just to be safe */
- 	/* base64 not required but it is safe, convenient and compact */
- 	h = base64_encode((const char *)&aid, sizeof(aid));
--	memcpy(pre + 13, h, 6);
-+	memcpy(strstr(pre, "ZZZZZZ"), h, 6);
-     }
- 
-     return markers;
 diff --git a/Src/Zle/zle_main.c b/Src/Zle/zle_main.c
 index 921ebb9ec..abf88ec32 100644
 --- a/Src/Zle/zle_main.c

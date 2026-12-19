@@ -4,12 +4,12 @@ This document records local upstream candidates and their submission status. [UP
 
 ## Submission order
 
-Each fix is sent to `zsh-workers@zsh.org` as its own message, one at a time, after the previous one receives a response. All six were confirmed unfixed on upstream `master` at `8cc5eade`.
+Each fix is sent to `zsh-workers@zsh.org` as its own message, one at a time, after the previous one receives a response. Entries fixed upstream stay listed with the fixing commit.
 
-1. [Stale history locks](#stale-history-locks-are-never-broken), together with the [lock backoff deadline](#lock-backoff-ignores-the-locks-expiry): sent on 2026-10-04 as [zsh-workers 55194](https://zsh.org/workers/55194), with a `Test/W01history.ztst` case; awaiting review.
-2. [OSC 133 identifier offset](#osc-133-identifier-and-initial-osc-7-reporting), without the OSC 7 change, which follows from Wsh disabling the terminal query.
+1. [Stale history locks](#stale-history-locks-are-never-broken), together with the [lock backoff deadline](#lock-backoff-ignores-the-locks-expiry): sent on 2026-10-04 as [zsh-workers 55194](https://zsh.org/workers/55194), with a `Test/W01history.ztst` case; merged as [`5f84d532d`](https://github.com/zsh-users/zsh/commit/5f84d532da2dff4ce83da0026c7c6dd269981e12).
+2. [OSC 133 identifier offset](#osc-133-identifier-and-initial-osc-7-reporting): fixed upstream independently in [`f485b26a1`](https://github.com/zsh-users/zsh/commit/f485b26a1). The OSC 7 change stays local, because it follows from Wsh disabling the terminal query.
 3. [Compiled-function padding](#compiled-function-alignment-padding-contains-uninitialized-bytes).
-4. [Repeated mail notices](#unread-mail-is-announced-at-every-check), announced in the history lock message.
+4. [Repeated mail notices](#unread-mail-is-announced-at-every-check), announced in the history lock message: fixed upstream in [`d987d5bd9`](https://github.com/zsh-users/zsh/commit/d987d5bd9b24024cd4b18c12fb3cd723467a3e1e) (55370).
 5. [Neutral highlight metadata](#neutral-highlight-attributes-discard-ownership-metadata).
 6. [Prompt bytes in tests without a terminal](#interactive-tests-fail-without-a-controlling-terminal).
 7. [Typed exit in terminal-query test output](#terminal-query-tests-can-capture-the-typed-exit).
@@ -37,7 +37,7 @@ bindkey '^T' _probe_highlight_memo
 
 Press Ctrl-T in a real ZLE session. Expected: `region_highlight` retains `memo=probe`. Observed: it becomes `0 1 none`. `fg=green memo=probe` retains the memo. `none,layer=4 memo=probe` loses both layer and memo. The automated reproducer is [native/test-highlight-roundtrip.py](native/test-highlight-roundtrip.py); it records first assignment and subsequent round trips without a fake parameter implementation.
 
-The local patch [cad0d67c-highlight-none.patch](build/zsh-patches/cad0d67c-highlight-none.patch) consumes a delimited `none` token without changing the attribute mask, allowing subsequent attributes and metadata to be parsed. The normal and ASan/UBSan real-ZLE regressions pass all five cases. Host upstream tests, nine installed contracts, all 287 highlighter fixtures, repeated composed redraws and canonical glibc 2.28 qualification pass. The [fix report and retained evidence](https://github.com/wakamex/wsh/blob/c7af8c63bcecb7d276ab6ae92896b0e5f90a66c3/benchmarks/zsh-highlight-none-2026-09-10/report.md) identify exact builds and test results.
+The local patch [highlight-none.patch](build/zsh-patches/highlight-none.patch) consumes a delimited `none` token without changing the attribute mask, allowing subsequent attributes and metadata to be parsed. The normal and ASan/UBSan real-ZLE regressions pass all five cases. Host upstream tests, nine installed contracts, all 287 highlighter fixtures, repeated composed redraws and canonical glibc 2.28 qualification pass. The [fix report and retained evidence](https://github.com/wakamex/wsh/blob/c7af8c63bcecb7d276ab6ae92896b0e5f90a66c3/benchmarks/zsh-highlight-none-2026-09-10/report.md) identify exact builds and test results.
 
 Upstream submission should include a regression in the upstream real-ZLE highlighting tests, explain the serializer/parser mismatch, and check neutral style combinations and malformed token boundaries. No submission has been made.
 
@@ -45,13 +45,13 @@ Upstream submission should include a regression in the upstream real-ZLE highlig
 
 The pinned post-5.9 terminal integration wrote a generated OSC 133 identifier at an incorrect fixed byte offset, corrupting the `aid=z` field name. Its initial OSC 7 report also depended on an optional terminal query, so disabling an unanswered query removed the initial directory report and could leave a foreground application's directory active in the terminal.
 
-The retained [terminal integration report](https://github.com/wakamex/wsh/blob/c7af8c63bcecb7d276ab6ae92896b0e5f90a66c3/benchmarks/native-terminal-integration-2026-09-04/report.md) contains reproducers, authoritative terminal-parser checks and validation. The local patch is [cad0d67c-terminal-integration.patch](build/zsh-patches/cad0d67c-terminal-integration.patch). These are confirmed local fixes; this document does not establish their submission or upstream acceptance status.
+The retained [terminal integration report](https://github.com/wakamex/wsh/blob/c7af8c63bcecb7d276ab6ae92896b0e5f90a66c3/benchmarks/native-terminal-integration-2026-09-04/report.md) contains reproducers, authoritative terminal-parser checks and validation. The local patch is [terminal-integration.patch](build/zsh-patches/terminal-integration.patch). Upstream corrected the identifier offset in `f485b26a1`, so the patch now carries only the OSC 7 change.
 
 ## Compiled-function alignment padding contains uninitialized bytes
 
 The pinned compiled-function writer rounded program data to whole words and wrote the rounded size from a heap allocation, including up to three uninitialized bytes. Independent builds could produce different compiled-function bytes and include stale heap data.
 
-The retained [reproducibility report](https://github.com/wakamex/wsh/blob/c7af8c63bcecb7d276ab6ae92896b0e5f90a66c3/benchmarks/zcompile-reproducibility-2026-09-04/report.md) records the reproducer and passing zero-padding/reproducibility checks. The local patch is [cad0d67c-zcompile-padding.patch](build/zsh-patches/cad0d67c-zcompile-padding.patch). This is a confirmed local fix; this document does not establish its submission or upstream acceptance status.
+The retained [reproducibility report](https://github.com/wakamex/wsh/blob/c7af8c63bcecb7d276ab6ae92896b0e5f90a66c3/benchmarks/zcompile-reproducibility-2026-09-04/report.md) records the reproducer and passing zero-padding/reproducibility checks. The local patch is [zcompile-padding.patch](build/zsh-patches/zcompile-padding.patch). This is a confirmed local fix; this document does not establish its submission or upstream acceptance status.
 
 ## Monotonic clock compared with file times
 
@@ -93,9 +93,9 @@ Expected: no notice, as in Zsh 5.9, because the mail arrived before the shell st
 
 ### Fix and verification
 
-The local patch [cad0d67c-file-time-clock.patch](build/zsh-patches/cad0d67c-file-time-clock.patch) compares the lock age and mail times with `time(NULL)`, as Zsh 5.9 did, and converts the lock's expiry to a monotonic deadline before calling `zsleep_random()`. The mail check interval also uses wall-clock time again, so a clock change can make one check early or late.
+Upstream `master` has both fixes, in `5f84d532d` (history lock and backoff) and `d987d5bd9` (mail), and Wsh's pinned revision includes them. They compare the lock age and mail times with `time(NULL)`, as Zsh 5.9 did, and convert the lock's expiry to a monotonic deadline before calling `zsleep_random()`. The mail check interval also uses wall-clock time again, so a clock change can make one check early or late.
 
-Real PTY login-session regressions cover each defect: the stale and fresh lock cases in [tests/history-persistence.py](tests/history-persistence.py) check symlink and regular-file locks and the exit wait, and [tests/mail-check.py](tests/mail-check.py) checks old unread mail, a new delivery announced exactly once, and old read mail with `MAIL_WARNING`. The history lock and backoff fixes were sent as [zsh-workers 55194](https://zsh.org/workers/55194) with a `Test/W01history.ztst` regression for the age check. The mail fix follows separately, as that message announces.
+Real PTY login-session regressions cover each defect: the stale and fresh lock cases in [tests/history-persistence.py](tests/history-persistence.py) check symlink and regular-file locks and the exit wait, and [tests/mail-check.py](tests/mail-check.py) checks old unread mail, a new delivery announced exactly once, and old read mail with `MAIL_WARNING`. The history lock and backoff fixes were sent as [zsh-workers 55194](https://zsh.org/workers/55194) with a `Test/W01history.ztst` regression for the age check.
 
 The backoff cap has no automated test. Assigning `RANDOM` seeds the `rand()` sequence that `zsleep_random()` uses, which makes the backoff repeatable. On glibc, `fc -R` with a fresh lock that is never released took 25.4 seconds in each of three runs with `RANDOM=7` and 16.5 seconds with `RANDOM=2` on a build with only the age fix, against 9.4 to 10.4 seconds with the cap for every seed. With `RANDOM=8`, one of three uncapped runs took 9.2 seconds, because lock ages are compared in whole seconds and the result depends on where the test starts within a second. A test bounding the wait at about 13 seconds would therefore never fail on correct code, but it would add about 10 seconds to `make check`, and it would detect the missing cap only for C libraries whose `rand()` sequence makes the chosen seed overshoot. The upstream message offers it as optional.
 
@@ -114,7 +114,7 @@ That commit replaced explicit prompt suppression in interactive tests (`unsetopt
 
 Reproducer from a Zsh source tree: `setsid -w make check TESTNUM=A02 < /dev/null`. Expected: the script passes, as it does under a terminal. Observed: it fails with prompt bytes in its stderr.
 
-Wsh's [cad0d67c-prompt-fixture.patch](build/zsh-test-patches/cad0d67c-prompt-fixture.patch) corrects the affected expectations for its own builds and does not enter compiled source. An upstream fix should restore prompt suppression in the five scripts and be checked both with and without a terminal. No submission has been made.
+Wsh's [prompt-fixture.patch](build/zsh-test-patches/prompt-fixture.patch) corrects the affected expectations for its own builds and does not enter compiled source. An upstream fix should restore prompt suppression in the five scripts and be checked both with and without a terminal. No submission has been made.
 
 ## Terminal-query tests can capture the typed exit
 
@@ -122,7 +122,7 @@ Affected source: the pinned revision and upstream `master` at `8cc5eade`, in `Te
 
 The `termresp` helper starts an interactive Zsh in a pseudo-terminal, sends a canned terminal response, types `typeset -p -m .term.\*` and `exit`, and keeps the captured output after `grep -v '^ '`. That filter removes the typed commands only because ZLE normally redraws each one after a space and a carriage return. A Wsh build of the pinned source once captured `exit` without that leading space, so the test "wayst response to terminal queries (shorter colour sequences)" failed with an extra `exit` line before the expected `typeset` output. The same source passed the test in other builds that day, and 40 repeated runs under full CPU load did not reproduce it.
 
-Wsh's test-only [cad0d67c-termquery-display.patch](build/zsh-test-patches/cad0d67c-termquery-display.patch) also drops the exact typed command lines whether or not ZLE redraws them with the leading space. Replaying the failing output through the original filter keeps the `exit` line, and through the patched filter keeps only the result; the patched test passed 30 consecutive runs. The patch does not change compiled source. No submission has been made.
+Wsh's test-only [termquery-display.patch](build/zsh-test-patches/termquery-display.patch) also drops the exact typed command lines whether or not ZLE redraws them with the leading space. Replaying the failing output through the original filter keeps the `exit` line, and through the patched filter keeps only the result; the patched test passed 30 consecutive runs. The patch does not change compiled source. No submission has been made.
 
 ## The zpty duplication test races its child
 
@@ -130,7 +130,7 @@ Affected source: the pinned revision and upstream `master` at `8cc5eade`, in `Te
 
 The test "zpty doesn't duplicate data" writes `hi` to a child that answers `hello`, then reads each reply with `zpty -rt`, which returns at once with whatever has arrived. When the child answers late, a read returns nothing and the later reads shift, so the output differs from the expected two lines. A Wsh build failed this way while the host's load average was near 60. A standalone reproduction with the child delayed 0.2 or 1 second returned no lines at all with the original reads.
 
-Wsh's test-only [cad0d67c-zpty-read-wait.patch](build/zsh-test-patches/cad0d67c-zpty-read-wait.patch) waits for each complete reply with `zpty -r loop line $'*\n'` and keeps the final non-blocking read, which still fails if `zpty -t` duplicates pending output. The patched sequence produced the expected lines with the child delayed 0, 0.2 and 1 second, and the patched test passed 30 consecutive runs. No submission has been made.
+Wsh's test-only [zpty-read-wait.patch](build/zsh-test-patches/zpty-read-wait.patch) waits for each complete reply with `zpty -r loop line $'*\n'` and keeps the final non-blocking read, which still fails if `zpty -t` duplicates pending output. The patched sequence produced the expected lines with the child delayed 0, 0.2 and 1 second, and the patched test passed 30 consecutive runs. No submission has been made.
 
 ## Interrupts during an always block are discarded
 
@@ -142,7 +142,7 @@ Reproducer, in an interactive shell: `zsh -fi -c '{ true } always { kill -INT $$
 
 Interactive users meet this through Ctrl-C: zsh-syntax-highlighting runs `always` blocks on every redraw, so a Ctrl-C that lands during a redraw was discarded, and the line editor kept waiting for the next key. A Wsh debug build recorded that sequence: an `always` block entered with no interrupt, the SIGINT handler setting `ERRFLAG_INT`, the `else` branch clearing it, and the editor waiting in `poll()` with `errflag` zero and the line unchanged.
 
-Wsh's [cad0d67c-always-interrupt.patch](build/zsh-patches/cad0d67c-always-interrupt.patch) removes the `else` branch. `errflag` was cleared before the `always` block, so an interrupt bit set afterwards arrived during it and now propagates; an interrupt from the try block is still dropped when the block sets `TRY_BLOCK_INTERRUPT=0`. [tests/interrupt-propagation.zsh](tests/interrupt-propagation.zsh) checks both cases, an interrupt in the try block and no interrupt; it fails on Zsh 5.9 and passes with the patch, and the upstream suite passes. No submission has been made.
+Wsh's [always-interrupt.patch](build/zsh-patches/always-interrupt.patch) removes the `else` branch. `errflag` was cleared before the `always` block, so an interrupt bit set afterwards arrived during it and now propagates; an interrupt from the try block is still dropped when the block sets `TRY_BLOCK_INTERRUPT=0`. [tests/interrupt-propagation.zsh](tests/interrupt-propagation.zsh) checks both cases, an interrupt in the try block and no interrupt; it fails on Zsh 5.9 and passes with the patch, and the upstream suite passes. No submission has been made.
 
 ## The line editor waits despite a pending interrupt
 
@@ -150,7 +150,7 @@ Affected source: the pinned revision and upstream `master` at `8cc5eade`.
 
 When the line editor watches file descriptors with `zle -F` or uses a key timeout, `raw_getbyte()` in `Src/Zle/zle_main.c` waits in `poll()`. It ends the wait for an interrupt only when `poll()` itself fails with `EINTR`. An interrupt recorded before the call, or delivered between the last check and the call, leaves the editor waiting for the next key with `ERRFLAG_INT` set. A Wsh build with a check before `poll()` still hung once with `errflag` equal to `ERRFLAG_INT` inside `poll()`, the remaining window between the check and the call.
 
-Wsh's [cad0d67c-zle-pending-interrupt.patch](build/zsh-patches/cad0d67c-zle-pending-interrupt.patch) blocks `SIGINT`, checks for a pending interrupt, and waits with `ppoll()`, which unblocks `SIGINT` atomically for the duration of the wait; `configure` detects `ppoll()`. Systems without it, the `select()` branch and the plain `read()` path check for a pending interrupt before waiting. The upstream suite passes. No submission has been made.
+Wsh's [zle-pending-interrupt.patch](build/zsh-patches/zle-pending-interrupt.patch) blocks `SIGINT`, checks for a pending interrupt, and waits with `ppoll()`, which unblocks `SIGINT` atomically for the duration of the wait; `configure` detects `ppoll()`. Systems without it, the `select()` branch and the plain `read()` path check for a pending interrupt before waiting. The upstream suite passes. No submission has been made.
 
 ## An interrupt can leave a break count after every loop has ended
 
@@ -162,7 +162,7 @@ Wsh met this through Ctrl-C at the prompt. zsh-syntax-highlighting runs `for` lo
 
 The window is a few instructions wide, so no deterministic shell reproducer exists; a widget running a million short `for` loops interrupted 300 times did not hit it on an idle machine.
 
-Wsh's [cad0d67c-loop-break-count.patch](build/zsh-patches/cad0d67c-loop-break-count.patch) clamps `breaks` to the remaining `loops` after each of the four loop exits in `Src/loop.c`, since a break count can never refer to more loops than are running. With the patch the same test passed 800 of 800 runs, and the upstream suite passes. No submission has been made.
+Wsh's [loop-break-count.patch](build/zsh-patches/loop-break-count.patch) clamps `breaks` to the remaining `loops` after each of the four loop exits in `Src/loop.c`, since a break count can never refer to more loops than are running. With the patch the same test passed 800 of 800 runs, and the upstream suite passes. No submission has been made.
 
 ## A cd inside a subshell reports the subshell's directory to the terminal
 
@@ -174,7 +174,7 @@ Reproducer: at an interactive `zsh -f` prompt in a terminal that shows OSC 7 rep
 
 Expected: a subshell's `cd` changes no report, since the terminal's shell is the parent.
 
-Wsh's [cad0d67c-subshell-pwd.patch](build/zsh-patches/cad0d67c-subshell-pwd.patch) skips the report when `zsh_subshell` is nonzero. `tests/directory-report.py` covers a subshell `cd` in a startup file under `wsh --run`, a subshell and a command substitution at an interactive prompt, and the shell's own `cd`, which is still reported; it fails without the patch and passes with it, and the installed suite passes. No submission has been made.
+Wsh's [subshell-pwd.patch](build/zsh-patches/subshell-pwd.patch) skips the report when `zsh_subshell` is nonzero. `tests/directory-report.py` covers a subshell `cd` in a startup file under `wsh --run`, a subshell and a command substitution at an interactive prompt, and the shell's own `cd`, which is still reported; it fails without the patch and passes with it, and the installed suite passes. No submission has been made.
 
 ## The terminal-query test depends on parameter hash order
 
@@ -184,7 +184,7 @@ Each case prints the `.term.*` parameters with `typeset -p -m` and compares them
 
 Reproducer: build the pinned Zsh and run `make check` with 300 extra exported variables; `X06termquery.ztst` fails, and 74 of 75 scripts pass.
 
-Wsh's test patch [cad0d67c-termquery-order.patch](build/zsh-test-patches/cad0d67c-termquery-order.patch) sorts the printed parameters and the expected lines, after which all 75 scripts pass in the same environment. No submission has been made.
+Wsh's test patch [termquery-order.patch](build/zsh-test-patches/termquery-order.patch) sorts the printed parameters and the expected lines, after which all 75 scripts pass in the same environment. No submission has been made.
 
 ## The flock wait test's upper bound is too tight for loaded machines
 
@@ -192,4 +192,12 @@ Affected source: the pinned revision's `Test/V14system.ztst`, case "zsystem floc
 
 The case holds a lock for about 0.25 seconds in the background, waits for it with `zsystem flock -t 0.4 -i 0.1`, and requires the wait to finish between 0.2 and 0.5 seconds. On loaded GitHub macOS runners the waiter woke at 0.503 and 0.523 seconds, failing the suite twice in two days while the lock itself behaved correctly.
 
-Wsh's test patch [cad0d67c-flock-timing.patch](build/zsh-test-patches/cad0d67c-flock-timing.patch) raises that case's upper bound to 0.8 seconds and keeps the lower bound, so an early return or a hung wait still fails. No submission has been made.
+Wsh's test patch [flock-timing.patch](build/zsh-test-patches/flock-timing.patch) raises that case's upper bound to 0.8 seconds and keeps the lower bound, so an early return or a hung wait still fails. No submission has been made.
+
+## The built-in sleep accepts `0x` depending on the C library
+
+Affected source: upstream `master` at `83fbf2047`, in `Src/Modules/sleep.c`, since [`a3e63c28`](https://github.com/zsh-users/zsh/commit/a3e63c28) ("55365: zsh/sleep: built-in sleep(1)").
+
+`bin_sleep()` first reads its argument with `sscanf(arg, "%lf%c%c", ...)` and rejects an unknown unit. `Test/V16sleep.ztst` expects `sleep - 0x` to fail that way, with `x` read as the unit. glibc 2.43 matches nothing for `0x`, so the argument goes to `matheval()`, which evaluates `0x` as 0, and `sleep` succeeds. Reproducer: `zsh -fc 'zmodload zsh/sleep; sleep - 0x; print $?'` prints `0` instead of reporting `invalid time interval: 0x`. Unpatched `master` fails its own test on Fedora 44.
+
+Wsh's test patch [sleep-hex-prefix.patch](build/zsh-test-patches/sleep-hex-prefix.patch) removes the `0x` case. The module is not loaded by default. No submission has been made.

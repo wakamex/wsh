@@ -5,7 +5,7 @@ setopt errexit nounset pipefail
 
 readonly script_dir=${0:A:h}
 readonly repository_root=${script_dir:h}
-readonly source_lock=${WSH_ZSH_SOURCE_LOCK:-${script_dir}/zsh-sources/zsh-cad0d67c.json}
+readonly source_lock=${WSH_ZSH_SOURCE_LOCK:-${script_dir}/zsh-sources/zsh-master.json}
 readonly cache_dir=${repository_root}/build/cache
 readonly output_root=${WSH_ZSH_OUTPUT_ROOT:-${repository_root}/build/out}
 

@@ -9,7 +9,7 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-LOCK = ROOT/'build/zsh-sources/zsh-cad0d67c-native.json'
+LOCK = ROOT/'build/zsh-sources/zsh-master-native.json'
 version = json.loads(LOCK.read_text())['native']['version']
 with tempfile.TemporaryDirectory(prefix='wsh-build-status-') as tmp:
     home = Path(tmp)

@@ -14,7 +14,7 @@ import sys
 root = Path(__file__).resolve().parents[2]
 url, sha256, revision, output = sys.argv[1:]
 assert re.fullmatch(r'[0-9a-f]{64}', sha256) and re.fullmatch(r'[0-9a-f]{40}', revision), (sha256, revision)
-lock = json.loads((root / 'build/zsh-sources/zsh-cad0d67c-native.json').read_text())
+lock = json.loads((root / 'build/zsh-sources/zsh-master-native.json').read_text())
 values = {'URL': url, 'SHA256': sha256, 'REVISION': revision, 'ZSH_URL': lock['archive_url'],
           'ZSH_SHA256': lock['archive_sha256'], 'ZSH_ARCHIVE': lock['archive_name']}
 text = (root / 'packaging/homebrew/wsh.rb.in').read_text()

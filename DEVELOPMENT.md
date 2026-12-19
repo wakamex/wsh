@@ -83,7 +83,7 @@ Select `WSH_THEME=minimal` explicitly when measuring the built-in minimal prompt
 
 ## Native development installation
 
-`./build/build-native-installation.zsh` builds the selected native entrypoint from `build/zsh-sources/zsh-cad0d67c-native.json` through the existing verified upstream builder and development payload assembler. After an intentional C or source-patch change, refresh that explicit input lock with `python3 build/update-native-lock.py`; `--check` verifies it without writing. Use a fresh `WSH_ZSH_OUTPUT_ROOT` when compiler flags or compiled identity change. Run the printed installation's `bin/wsh` directly. All such artifacts are unsigned development builds.
+`./build/build-native-installation.zsh` builds the selected native entrypoint from `build/zsh-sources/zsh-master-native.json` through the existing verified upstream builder and development payload assembler. After an intentional C or source-patch change, refresh that explicit input lock with `python3 build/update-native-lock.py`; `--check` verifies it without writing. Use a fresh `WSH_ZSH_OUTPUT_ROOT` when compiler flags or compiled identity change. Run the printed installation's `bin/wsh` directly. All such artifacts are unsigned development builds.
 
 Building on other hosts uses the same scripts with the host's own compilers and libraries; the `ubuntu-host` and `macos-host` jobs in `.github/workflows/validation.yml` run the full installed suite this way and list the exact packages. On Ubuntu, install `autoconf gcc make patch jq curl git python3 zsh libncurses-dev libcap-dev libpcre2-dev libjansson-dev zlib1g-dev`. On macOS, install `autoconf coreutils gnu-sed gnu-tar jq jansson pcre2` from [Homebrew](https://brew.sh/), put the `libexec/gnubin` directories of `coreutils`, `gnu-sed` and `gnu-tar` first on `PATH`, and set `CPPFLAGS=-I$(brew --prefix)/include` and `LDFLAGS=-L$(brew --prefix)/lib`. `WSH_TEST_RPM=0 ./build/test-native-installation.zsh` then builds the reference Zsh and Wsh and runs the installed suite without the RPM steps. Zsh's POSIX capability support is Linux-only, and `native/portable.h` holds the runtime's few Linux-specific calls with their portable fallbacks.
 
@@ -114,6 +114,16 @@ The shared [plugin catalog](third_party/plugin-catalog/README.md) records upstre
 ## Daily upstream plugin check
 
 `.github/workflows/plugin-upstreams.yml` runs the read-only `build/check-plugin-upstreams.py` checker daily and on manual dispatch. The checker treats a file set as known when it matches any catalog entry for the same component, as startup recognition does. It reports changed relevant file sets and API errors as a failed run, retains source bytes and immutable upstream revisions, and leaves catalog or implementation updates for review. Run `python3 tests/plugin-upstream-monitor.py` for response validation and result classification. The retained [live qualification](https://github.com/wakamex/wsh/blob/c7af8c63bcecb7d276ab6ae92896b0e5f90a66c3/benchmarks/plugin-upstreams-2026-09-10/report.md) covers all configured upstream mappings against the real GitHub API. GitHub handles run notifications through the user's account settings and email rules. The [catalog README](third_party/plugin-catalog/README.md#daily-upstream-monitoring) defines how to triage a failed run.
+
+## Updating the bundled Zsh
+
+Every release moves the bundled Zsh to the current head of upstream `master`, as [AGENTS.md](AGENTS.md) requires. The pinned revision appears in `build/zsh-sources/zsh-master.json` and in the `Source1` line of `packaging/wsh.spec`; patch and lock file names do not contain it.
+
+1. Read the upstream commits since the current pin, and note security, crash and memory-safety fixes for the release notes.
+2. In `build/zsh-sources/zsh-master.json`, set `source_revision`, `source_tree`, `archive_name`, `archive_url`, `archive_sha256`, and `version` from upstream's `Config/version.mk`. Update `Source1` to the same archive.
+3. Apply each patch in lock order to the new source. Delete a patch whose fix is upstream, and record the fixing commit in [UPSTREAM-ZSH-BUGS.md](UPSTREAM-ZSH-BUGS.md). Rework a patch that no longer applies, then update its SHA-256 in the lock.
+4. Run `python3 build/update-native-lock.py`, then `build/test-native-installation.zsh` with a new `WSH_NATIVE_OUTPUT_ROOT`.
+5. Update the revision, commit count and patch digests in [VENDORED-COMPONENTS.md](VENDORED-COMPONENTS.md) and the README.
 
 ## JSON library and protocol checks
 

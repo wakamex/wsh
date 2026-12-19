@@ -16,7 +16,7 @@ with tempfile.TemporaryDirectory(prefix='wsh-native-inventory-') as directory:
     shutil.copytree(baseline,bundle)
     for path in bundle.rglob('*'):
         if path.is_file():path.chmod(0o755 if path.parent == bundle/'bin' or path == bundle/'libexec/wsh/wsh-runtime' else 0o644)
-    create(bundle,root/'build/zsh-sources/zsh-cad0d67c-native.json')
+    create(bundle,root/'build/zsh-sources/zsh-master-native.json')
     verify(bundle)
     manifest=(bundle/'share/wsh/manifest.json').read_bytes()
     probe=bundle/'libexec/wsh/wsh-runtime'
