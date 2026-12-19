@@ -1,5 +1,5 @@
 # Version and release are fixed when preparing the source RPM.
-%{!?wsh_version:%global wsh_version 0.4.10}
+%{!?wsh_version:%global wsh_version 0.4.11}
 %{!?wsh_release:%global wsh_release 1}
 
 # Keep distro post-processing, then inventory the bytes it will package even
@@ -115,6 +115,9 @@ exit 0
 %{_mandir}/man1/wsh.1*
 
 %changelog
+* Sat Dec 19 2026 Mihai Cosma <mcosma@gmail.com> - 0.4.11-1
+- Fix a heap buffer overflow when converting the case of text, and update the bundled Zsh.
+
 * Sun Dec 13 2026 Mihai Cosma <mcosma@gmail.com> - 0.4.10-1
 - Show valid reserved words after an assignment as valid, as zsh-syntax-highlighting 0c54915 does.
 
