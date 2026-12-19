@@ -55,9 +55,9 @@ jobs:
             ${{ runner.temp }}/source-rpm/rebuild/RPMS/
             ${{ runner.temp }}/source-rpm/rebuild/packages.txt
             ${{ runner.temp }}/source-rpm/rebuild/*.log
-            ${{ runner.temp }}/source-rpm/rebuild/BUILD/**/.rpm-build/native-build.log
-            ${{ runner.temp }}/source-rpm/rebuild/BUILD/**/.rpm-build/checks/**/*.log
-            ${{ runner.temp }}/source-rpm/rebuild/BUILD/**/.rpm-build/checks/**/*.json
+            ${{ runner.temp }}/source-rpm/rebuild/BUILD/*/wsh-*/.rpm-build/native-build.log
+            ${{ runner.temp }}/source-rpm/rebuild/BUILD/*/wsh-*/.rpm-build/checks/**/*.log
+            ${{ runner.temp }}/source-rpm/rebuild/BUILD/*/wsh-*/.rpm-build/checks/**/*.json
           include-hidden-files: true
           if-no-files-found: warn
 
@@ -187,5 +187,10 @@ jobs:
           HOMEBREW_RESULT: ${{ needs.homebrew-macos.result }}
           SOURCE_CONTRACTS_RESULT: ${{ needs.source-contracts.result }}
         run: |
-          test "$FLOOR_RESULT" = success && test "$SOURCE_RPM_RESULT" = success && test "$UBUNTU_RESULT" = success
-          test "$MACOS_RESULT" = success && test "$HOMEBREW_RESULT" = success && test "$SOURCE_CONTRACTS_RESULT" = success
+          # One test per line: bash -e ignores a failure inside an && list.
+          test "$FLOOR_RESULT" = success
+          test "$SOURCE_RPM_RESULT" = success
+          test "$UBUNTU_RESULT" = success
+          test "$MACOS_RESULT" = success
+          test "$HOMEBREW_RESULT" = success
+          test "$SOURCE_CONTRACTS_RESULT" = success
